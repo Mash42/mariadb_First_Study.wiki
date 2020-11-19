@@ -1,10 +1,13 @@
-# DockerコンテナでMariaDBを使う流れと基本コマンド
+# DockerコンテナでMariaDBを使うための基本コマンド(随時更新)
 
 ## 【コンテナ起動】  
 
 ```
-docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=hogedb -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb
+docker run -d -e MYSQL_ROOT_PASSWORD={パスワード} -e MYSQL_DATABASE={データべース名} -p {ホストマシンport}:{コンテナport} -v {ホストマシンディレクトリ}:/var/lib/mysql mariadb
 ```
+
+例）docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=test_db -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb
+(/var/lib/mysql)は固定
 
 + -d  
   バックグラウンド実行
@@ -26,12 +29,20 @@ docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=hogedb -p 3306:3306
 docker exec -it コンテナID /bin/bash
 ```
 
++ -it  
+
+  + i  
+    キーボード入力を受け付けるようにする。
+
+  + t  
+    tty（擬似端末）を割り当てる。
+
 ---
 
 ## 【ユーザー情報照会】
 
 ```sql
-SELECT Host,User,Password from mysql.user;
+SELECT Host, User, Password from mysql.user;
 ```
 
 ---
@@ -39,17 +50,17 @@ SELECT Host,User,Password from mysql.user;
 ## 【ユーザー作成】
 
 ```sql
-CREATE USER 'masa'@'localhost';
+CREATE USER '{User}'@'{Host}';
 ```
 
-※Dockerコンテナ上にユーザーを作成する場合はhostを'%'にする。
+※Dockerコンテナ上にユーザーを作成する場合はHostを'%'にする。(外部アクセス)
 
 ---
 
 ## 【パスワード変更】
 
 ```sql
-SET PASSWORD FOR 'masa'@'localhost'=PASSWORD('admin');
+SET PASSWORD FOR '{User}'@'{Host}'=PASSWORD('{Password}');
 ```
 
 ---
@@ -57,7 +68,7 @@ SET PASSWORD FOR 'masa'@'localhost'=PASSWORD('admin');
 ## 【権限変更】
 
 ```sql
-GRANT ALL PRIVILEGES ON `.*.`.`.*.` TO 'masa'@'localhost';
+GRANT ALL PRIVILEGES ON `.*.`.`.*.` TO '{User}'@'{Host}';
 ```
 
 ---
@@ -65,7 +76,7 @@ GRANT ALL PRIVILEGES ON `.*.`.`.*.` TO 'masa'@'localhost';
 ## 【権限照会】
 
 ```sql
-show grants for 'masa'@'localhost';
+show grants for '{User}'@'{Host}';
 ```
 
 ---
