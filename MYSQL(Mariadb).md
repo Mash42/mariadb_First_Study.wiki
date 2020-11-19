@@ -7,7 +7,7 @@
 docker run -d -e MYSQL_ROOT_PASSWORD={パスワード} -e MYSQL_DATABASE={データべース名} -p {ホストマシンport}:{コンテナport} -v {ホストマシンディレクトリ}:/var/lib/mysql mariadb
 ```
 
-例）docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=test_db -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb
+例）docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=test_db -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql {イメージ}
 (/var/lib/mysql)は固定
 
 + -d  
@@ -21,13 +21,14 @@ docker run -d -e MYSQL_ROOT_PASSWORD={パスワード} -e MYSQL_DATABASE={デー
 
 + -v  
   Volume データ永続化をするためのオプション
- 
+※{イメージ}をmariadbと書くとmariadb:latestのイメージから生成することになる。 
+
 ---
 
 ## 【コンテナBash起動】
 
 ```
-docker exec -it コンテナID /bin/bash
+docker exec -it {コンテナID} /bin/bash
 ```
 
 + -it  
