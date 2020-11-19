@@ -3,9 +3,20 @@
 ## 【コンテナ起動】  
 
 ```
-docker run -it -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=hogedb -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb
+docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=hogedb -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb
 ```
++ -d
+  バックグラウンド実行
 
++ -e
+  環境変数を使用するためのオプション
+
++ -p
+  ホストマシン側とコンテナ側のポートをつなぐオプション(ホストマシン側:コンテナ側)
+
++ -v
+  Volume データ永続化をするためのオプション
+ 
 ---
 
 ## 【コンテナBash起動】
