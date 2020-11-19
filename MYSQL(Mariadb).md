@@ -5,16 +5,17 @@
 ```
 docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=hogedb -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb
 ```
-+ -d
+
++ -d  
   バックグラウンド実行
 
-+ -e
++ -e  
   環境変数を使用するためのオプション
 
-+ -p
++ -p  
   ホストマシン側とコンテナ側のポートをつなぐオプション(ホストマシン側:コンテナ側)
 
-+ -v
++ -v  
   Volume データ永続化をするためのオプション
  
 ---
