@@ -7,8 +7,10 @@
 docker run -d -e MYSQL_ROOT_PASSWORD={パスワード} -e MYSQL_DATABASE={データべース名} -p {ホストマシンport}:{コンテナport} -v {ホストマシンディレクトリ}:/var/lib/mysql {イメージ}
 ```
 
-【例】
-`docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=test_db -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb`
+【例】  
+```
+docker run -d -e MYSQL_ROOT_PASSWORD=admin -e MYSQL_DATABASE=test_db -p 3306:3306 -v C:\docker_volumes\mariadb:/var/lib/mysql mariadb
+```
 
 + rootのパスワード  
 `admin`
