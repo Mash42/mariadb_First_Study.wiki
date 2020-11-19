@@ -67,7 +67,8 @@ docker exec -it {コンテナID} /bin/bash
 ## 【ユーザー情報照会】
 
 ```sql
-SELECT Host, User, Password from mysql.user;
+SELECT Host, User, Password 
+  FROM mysql.user;
 ```
 
 ---
