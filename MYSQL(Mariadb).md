@@ -102,7 +102,7 @@ GRANT ALL PRIVILEGES ON `*.*` TO '{User}'@'{Host}';
 ## 【権限照会】
 
 ```sql
-show grants for '{User}'@'{Host}';
+SHOW GRANTS FOR '{User}'@'{Host}';
 ```
 
 ---
