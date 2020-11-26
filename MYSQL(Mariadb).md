@@ -64,6 +64,18 @@ docker exec -it {コンテナID} /bin/bash
 
 ---
 
+## 【ログイン】
+
+```sql
+mysql -u {ユーザー名} -p
+```
+パスワード入力状態になるのでパスワードを入力したらEnterを押す
+
+※ユーザー名をrootにした場合、パスワード入力モードになったらdocker runで設定した  
+　-e MYSQL_ROOT_PASSWORDの設定値を入力する
+
+---
+
 ## 【ユーザー情報照会】
 
 ```sql
