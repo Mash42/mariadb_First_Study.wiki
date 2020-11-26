@@ -106,7 +106,7 @@ SET PASSWORD FOR '{User}'@'{Host}'=PASSWORD('{Password}');
 ## 【権限変更】
 
 ```sql
-GRANT ALL PRIVILEGES ON `*.*` TO '{User}'@'{Host}';
+GRANT ALL PRIVILEGES ON *.* TO '{User}'@'{Host}';
 ```
 
 ---
